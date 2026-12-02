@@ -29,9 +29,9 @@ async def async_setup_entry(
 
     for purifier_id, purifier_data in coordinator.data.purifiers.items():
         model = purifier_data.device_attr['model']
-        if model not in ['Airmega 250S', 'Airmega IconS']:
+        if not model.startswith(('Airmega 250S', 'Airmega IconS')):
             switches.append(PurifierLight(coordinator, purifier_id))
-        if model == 'Airmega 250S':
+        if model.startswith('Airmega 250S'):
             switches.append(ButtonLock(coordinator, purifier_id))
 
     async_add_entities(switches)

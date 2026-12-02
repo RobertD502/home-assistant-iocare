@@ -49,7 +49,7 @@ async def async_setup_entry(
     for purifier_id, purifier_data in coordinator.data.purifiers.items():
             model = purifier_data.device_attr['model']
             # 250S/IconS purifiers have multiple light modes
-            if model in ['Airmega 250S', 'Airmega IconS']:
+            if model.startswith(('Airmega 250S', 'Airmega IconS')):
                 selects.append(Light(coordinator, purifier_id))
             # Filter endpoint is currently under development by Coway for 250S
             if purifier_data.pre_filter_change_frequency is not None:
@@ -418,7 +418,7 @@ class Light(CoordinatorEntity, SelectEntity):
     def options(self) -> list:
         """Return list of all the available light modes."""
 
-        if self.purifier_data.device_attr['model'] == 'Airmega 250S':
+        if self.purifier_data.device_attr['model'].startswith('Airmega 250S'):
             return IOCARE_LIGHT_MODES
         else:
             return IOCARE_LIGHT_MODES_EXTENDED
